@@ -41,14 +41,14 @@ fun MainNav(
             )
         }
         composable<Screen.Register> {
-            RegisterScreen { navigateTo ->
-                navHostController.navigate(navigateTo)
-            }
+            RegisterScreen (
+                onNavigateTo = { screen -> navHostController.navigate(screen) }
+            )
         }
         composable<Screen.Main> {
-            MainScreen { navigateTo ->
-                navHostController.navigate(navigateTo)
-            }
+            MainScreen (
+                onNavigateTo = { screen ->  navHostController.navigate(screen) }
+            )
         }
     }
 }
