@@ -4,9 +4,10 @@
     <string name="enter_username">Enter username</string>
     <string name="enter_email">Enter email</string>
     <string name="enter_password">Enter password</string>
-    <string name="login">Login</string>
+    <string name="login">Log in</string>
     <string name="no_account_register">
         Still don\'t have an account? Register
     </string>
-
+    <string name="already_have_an_account">Already have an account? Log in</string>
+    <string name="register">Register</string>
 </resources>
