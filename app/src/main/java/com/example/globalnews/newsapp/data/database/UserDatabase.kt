@@ -6,7 +6,7 @@ import com.example.globalnews.newsapp.data.dao.UserDao
 import com.example.globalnews.newsapp.data.entity.User
 
 
-@Database(entities = [User::class], version = 1)
+@Database(entities = [User::class], version = 1, exportSchema = false)
 abstract class UserDatabase: RoomDatabase() {
     abstract fun getUserDao(): UserDao
 }
