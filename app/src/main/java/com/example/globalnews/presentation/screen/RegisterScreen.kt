@@ -1,5 +1,6 @@
 package com.example.globalnews.presentation.screen
 
+import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -14,35 +15,56 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.example.globalnews.R
+import com.example.globalnews.newsapp.util.Result
 import com.example.globalnews.presentation.navigation.Screen
 import com.example.globalnews.presentation.screen.viewmodel.RegisterScreenViewModel
 import com.example.globalnews.presentation.ui.component.StyledButton
 
-
 @Composable
 fun RegisterScreen(
     onNavigateTo: (Screen) -> Unit,
+    viewModel: RegisterScreenViewModel = hiltViewModel(),
 ) {
     RegisterView(
         onNavigateTo = onNavigateTo,
+        viewModel = viewModel,
     )
 }
 
 @Composable
 fun RegisterView(
     onNavigateTo: (Screen) -> Unit = {},
-    viewModel: RegisterScreenViewModel = viewModel(),
+    viewModel: RegisterScreenViewModel,
 ) {
+    val context = LocalContext.current
+    LaunchedEffect(viewModel.registerResult) {
+        viewModel.registerResult?.let { registerResult ->
+            when(registerResult) {
+                is Result.Success<*> -> {
+                    onNavigateTo(Screen.Main)
+                }
+                is Result.Failure<*> -> {
+                    Toast.makeText(
+                        context,
+                        registerResult.msg,
+                        Toast.LENGTH_LONG).show()
+                }
+            }
+            viewModel.resetRegisterResult()
+        }
+    }
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -99,21 +121,18 @@ fun RegisterView(
                     contentDescription = null
                 )
             },
+            visualTransformation = PasswordVisualTransformation(),
             placeholder = {
                 Text(text = stringResource(id = R.string.enter_password))
             }
         )
 
         StyledButton(
-            onClick = {},
-            modifier = Modifier
-                .padding(30.dp)
-            ) {
+            onClick = { viewModel.register() },
+            modifier = Modifier.padding(30.dp)
+        ) {
             Text(
-                text = stringResource(id = R.string.register),
-                modifier = Modifier.clickable{
-                    onNavigateTo(Screen.Main)
-                }
+                text = stringResource(id = R.string.register)
             )
         }
         Text(

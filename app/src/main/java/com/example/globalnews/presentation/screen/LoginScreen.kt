@@ -1,43 +1,58 @@
 package com.example.globalnews.presentation.screen
 
-import android.text.method.PasswordTransformationMethod
+import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Email
+import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.navigation.compose.rememberNavController
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.example.globalnews.R
+import com.example.globalnews.newsapp.util.Result
 import com.example.globalnews.presentation.navigation.Screen
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Email
-import androidx.compose.material.icons.outlined.Lock
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.globalnews.presentation.screen.viewmodel.LoginScreenViewModel
 import com.example.globalnews.presentation.ui.component.StyledButton
 
 @Composable
 fun LoginScreen(
     onNavigateTo: (Screen) -> Unit = {},
-    viewModel: LoginScreenViewModel = viewModel()
+    viewModel: LoginScreenViewModel = hiltViewModel(),
 ) {
+    val context = LocalContext.current
+    LaunchedEffect(viewModel.loginResult) {
+        viewModel.loginResult?.let { loginResult ->
+            when(loginResult) {
+                is Result.Success<*> -> {
+                    onNavigateTo(Screen.Main)
+                }
+                is Result.Failure<*> -> {
+                    Toast.makeText(
+                        context,
+                        loginResult.msg, Toast.LENGTH_LONG).show()
+                }
+            }
+            viewModel.resetLoginResult()
+        }
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -83,15 +98,11 @@ fun LoginScreen(
             }
         )
         StyledButton(
-            onClick = {},
-            modifier = Modifier
-                .padding(30.dp)
-            ) {
+            onClick = { viewModel.login() },
+            modifier = Modifier.padding(30.dp)
+        ) {
             Text(
-                text = stringResource(id = R.string.login),
-                modifier = Modifier.clickable{
-                    onNavigateTo(Screen.Main)
-                }
+                text = stringResource(id = R.string.login)
             )
         }
         Text(
@@ -101,12 +112,5 @@ fun LoginScreen(
             }
         )
     }
-}
-
-
-@Composable
-@Preview(showBackground = true)
-fun LoginScreenPreview() {
-    LoginScreen()
 }
 
