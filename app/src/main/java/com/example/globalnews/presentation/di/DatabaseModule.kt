@@ -1,4 +1,4 @@
-package com.example.globalnews.newsapp.di
+package com.example.globalnews.presentation.di
 
 import android.content.Context
 import androidx.room.Room
