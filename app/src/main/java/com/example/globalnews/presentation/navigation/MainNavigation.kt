@@ -12,43 +12,56 @@ import com.example.globalnews.presentation.screen.RegisterScreen
 import kotlinx.serialization.Serializable
 
 
-sealed class Screen {
+@Serializable
+sealed interface Screen {
 
     @Serializable
-    data object Login: Screen()
+    data object Login: Screen
 
     @Serializable
-    data object Register: Screen()
+    data object Register: Screen
 
     @Serializable
-    data object Main: Screen()
+    data object Main: Screen
 }
 
 
 @Composable
 fun MainNav(
-    modifier: Modifier,
+    modifier: Modifier = Modifier,
     navHostController: NavHostController
 ) {
     NavHost(
-        modifier = Modifier,
+        modifier = modifier,
         navController = navHostController,
         startDestination = Screen.Login,
     ){
         composable<Screen.Login> {
-            LoginScreen { navigateTo ->
-                navHostController.navigate(navigateTo)
-            }
+            LoginScreen(
+                onNavigateTo = { screen ->
+                    navHostController.navigate(screen) {
+                        if (screen == Screen.Main) {
+                            popUpTo<Screen.Login> { inclusive = true }
+                        }
+                    }
+                }
+            )
         }
-        composable<Screen.Login> {
-            RegisterScreen { navigateTo ->
-                navHostController.navigate(navigateTo)
-            }
+        composable<Screen.Register> {
+            RegisterScreen(
+                onNavigateTo = { screen ->
+                    navHostController.navigate(screen) {
+                        if (screen == Screen.Main) {
+                            popUpTo<Screen.Login> { inclusive = true }
+                        }
+                    }
+                }
+            )
         }
-        composable<Screen.Login> {
-            MainScreen { navigateTo ->
-                navHostController.navigate(navigateTo)
-            }
+        composable<Screen.Main> {
+            MainScreen(
+                onNavigateTo = { screen -> navHostController.navigate(screen) }
+            )
         }
     }
 }
