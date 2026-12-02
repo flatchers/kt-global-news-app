@@ -2,7 +2,7 @@ package com.example.globalnews.newsapp.data.database
 
 import androidx.room.Database
 import androidx.room.RoomDatabase
-import com.example.globalnews.newsapp.data.dao.UserDao
+import com.example.globalnews.newsapp.domain.dao.UserDao
 import com.example.globalnews.newsapp.data.entity.User
 
 
