@@ -6,11 +6,14 @@ import com.example.globalnews.newsapp.data.dao.UserDao
 import com.example.globalnews.newsapp.data.database.UserDatabase
 import dagger.Module
 import dagger.Provides
+import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
+import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
 
 
 @Module
+@InstallIn(SingletonComponent::class)
 object DaoModule {
     @Provides
     @Singleton
