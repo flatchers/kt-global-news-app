@@ -73,5 +73,6 @@ dependencies {
     implementation(libs.androidx.navigation.compose)
     testImplementation(kotlin("test"))
     implementation("androidx.compose.material:material-icons-core")
+    implementation("androidx.hilt:hilt-navigation-compose:1.4.0")
 
 }
