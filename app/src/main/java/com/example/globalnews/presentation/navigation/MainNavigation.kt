@@ -12,16 +12,17 @@ import com.example.globalnews.presentation.screen.RegisterScreen
 import kotlinx.serialization.Serializable
 
 
-sealed class Screen {
+@Serializable
+sealed interface Screen {
 
     @Serializable
-    data object Login: Screen()
+    data object Login: Screen
 
     @Serializable
-    data object Register: Screen()
+    data object Register: Screen
 
     @Serializable
-    data object Main: Screen()
+    data object Main: Screen
 }
 
 
@@ -37,17 +38,29 @@ fun MainNav(
     ){
         composable<Screen.Login> {
             LoginScreen(
-                onNavigateTo = { screen -> navHostController.navigate(screen) }
+                onNavigateTo = { screen ->
+                    navHostController.navigate(screen) {
+                        if (screen == Screen.Main) {
+                            popUpTo<Screen.Login> { inclusive = true }
+                        }
+                    }
+                }
             )
         }
         composable<Screen.Register> {
-            RegisterScreen (
-                onNavigateTo = { screen -> navHostController.navigate(screen) }
+            RegisterScreen(
+                onNavigateTo = { screen ->
+                    navHostController.navigate(screen) {
+                        if (screen == Screen.Main) {
+                            popUpTo<Screen.Login> { inclusive = true }
+                        }
+                    }
+                }
             )
         }
         composable<Screen.Main> {
-            MainScreen (
-                onNavigateTo = { screen ->  navHostController.navigate(screen) }
+            MainScreen(
+                onNavigateTo = { screen -> navHostController.navigate(screen) }
             )
         }
     }
