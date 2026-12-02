@@ -29,7 +29,6 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.example.globalnews.R
 import com.example.globalnews.newsapp.util.Result
 import com.example.globalnews.presentation.navigation.Screen
-import com.example.globalnews.presentation.screen.viewmodel.RegisterScreenViewModel
 import com.example.globalnews.presentation.ui.component.StyledButton
 
 @Composable
