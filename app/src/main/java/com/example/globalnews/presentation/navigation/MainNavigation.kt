@@ -6,9 +6,9 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import com.example.globalnews.presentation.screen.LoginScreen
-import com.example.globalnews.presentation.screen.MainScreen
-import com.example.globalnews.presentation.screen.RegisterScreen
+import com.example.globalnews.presentation.screen.login.LoginScreen
+import com.example.globalnews.presentation.screen.main.MainScreen
+import com.example.globalnews.presentation.screen.register.RegisterScreen
 import kotlinx.serialization.Serializable
 
 

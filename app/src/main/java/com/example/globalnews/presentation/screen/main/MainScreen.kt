@@ -1,4 +1,4 @@
-package com.example.globalnews.presentation.screen
+package com.example.globalnews.presentation.screen.main
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column

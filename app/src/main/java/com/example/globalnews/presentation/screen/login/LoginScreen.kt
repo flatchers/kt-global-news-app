@@ -1,16 +1,15 @@
-package com.example.globalnews.presentation.screen
+package com.example.globalnews.presentation.screen.login
 
 import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Email
 import androidx.compose.material.icons.outlined.Lock
-import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -29,75 +28,47 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.example.globalnews.R
 import com.example.globalnews.newsapp.util.Result
 import com.example.globalnews.presentation.navigation.Screen
-import com.example.globalnews.presentation.screen.viewmodel.RegisterScreenViewModel
 import com.example.globalnews.presentation.ui.component.StyledButton
 
 @Composable
-fun RegisterScreen(
-    onNavigateTo: (Screen) -> Unit,
-    viewModel: RegisterScreenViewModel = hiltViewModel(),
-) {
-    RegisterView(
-        onNavigateTo = onNavigateTo,
-        viewModel = viewModel,
-    )
-}
-
-@Composable
-fun RegisterView(
+fun LoginScreen(
     onNavigateTo: (Screen) -> Unit = {},
-    viewModel: RegisterScreenViewModel,
+    viewModel: LoginScreenViewModel = hiltViewModel(),
 ) {
     val context = LocalContext.current
-    LaunchedEffect(viewModel.registerResult) {
-        viewModel.registerResult?.let { registerResult ->
-            when(registerResult) {
+    LaunchedEffect(viewModel.loginResult) {
+        viewModel.loginResult?.let { loginResult ->
+            when(loginResult) {
                 is Result.Success<*> -> {
                     onNavigateTo(Screen.Main)
                 }
                 is Result.Failure<*> -> {
                     Toast.makeText(
                         context,
-                        registerResult.msg,
-                        Toast.LENGTH_LONG).show()
+                        loginResult.msg, Toast.LENGTH_LONG).show()
                 }
             }
-            viewModel.resetRegisterResult()
+            viewModel.resetLoginResult()
         }
     }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(30.dp),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally
+            .imePadding(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+
     ) {
         Text(
             text = stringResource(id = R.string.app_name),
-            fontSize = 30.sp
+            fontSize = 50.sp,
+            modifier = Modifier.padding(top = 60.dp)
         )
         Image(
-            painter = painterResource(R.drawable.registration),
+            painter = painterResource(R.drawable.login),
             contentDescription = "News app login description"
         )
-
         OutlinedTextField(
-            modifier = Modifier.padding(top = 10.dp),
-            value = viewModel.username,
-            onValueChange = viewModel::update_username,
-            leadingIcon = {
-                Icon(
-                    painter = rememberVectorPainter(image = Icons.Outlined.Person),
-                    contentDescription = null
-                )
-            },
-            placeholder = {
-                Text(text = stringResource(id = R.string.enter_username))
-            }
-        )
-
-        OutlinedTextField(
-            modifier = Modifier.padding(top = 10.dp),
             value = viewModel.email,
             onValueChange = viewModel::update_email,
             leadingIcon = {
@@ -110,9 +81,7 @@ fun RegisterView(
                 Text(text = stringResource(id = R.string.enter_email))
             }
         )
-
         OutlinedTextField(
-            modifier = Modifier.padding(top = 10.dp),
             value = viewModel.password,
             onValueChange = viewModel::update_password,
             leadingIcon = {
@@ -121,25 +90,26 @@ fun RegisterView(
                     contentDescription = null
                 )
             },
+            modifier = Modifier.padding(top = 10.dp),
             visualTransformation = PasswordVisualTransformation(),
             placeholder = {
                 Text(text = stringResource(id = R.string.enter_password))
             }
         )
-
         StyledButton(
-            onClick = { viewModel.register() },
+            onClick = { viewModel.login() },
             modifier = Modifier.padding(30.dp)
         ) {
             Text(
-                text = stringResource(id = R.string.register)
+                text = stringResource(id = R.string.login)
             )
         }
         Text(
-            text = stringResource(id = R.string.already_have_an_account),
+            text = stringResource(id = R.string.no_account_register),
             modifier = Modifier.clickable {
-                onNavigateTo(Screen.Login)
+                onNavigateTo(Screen.Register)
             }
         )
     }
 }
+

@@ -1,4 +1,4 @@
-package com.example.globalnews.presentation.screen.viewmodel
+package com.example.globalnews.presentation.screen.login
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
