@@ -1,4 +1,4 @@
-package com.example.globalnews.newsapp.di
+package com.example.globalnews.presentation.di
 
 import dagger.Module
 import dagger.hilt.InstallIn

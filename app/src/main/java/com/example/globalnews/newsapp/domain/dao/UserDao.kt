@@ -1,4 +1,4 @@
-package com.example.globalnews.newsapp.data.dao
+package com.example.globalnews.newsapp.domain.dao
 
 import androidx.room.Dao
 import androidx.room.Delete

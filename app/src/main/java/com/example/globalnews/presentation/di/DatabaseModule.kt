@@ -1,8 +1,8 @@
-package com.example.globalnews.newsapp.di
+package com.example.globalnews.presentation.di
 
 import android.content.Context
 import androidx.room.Room
-import com.example.globalnews.newsapp.data.dao.UserDao
+import com.example.globalnews.newsapp.domain.dao.UserDao
 import com.example.globalnews.newsapp.data.database.UserDatabase
 import dagger.Module
 import dagger.Provides

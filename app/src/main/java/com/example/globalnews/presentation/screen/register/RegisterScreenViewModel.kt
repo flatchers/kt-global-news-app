@@ -1,4 +1,4 @@
-package com.example.globalnews.presentation.screen.viewmodel
+package com.example.globalnews.presentation.screen.register
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -12,17 +12,25 @@ import javax.inject.Inject
 import kotlinx.coroutines.launch
 
 @HiltViewModel
-class LoginScreenViewModel @Inject constructor(
+class RegisterScreenViewModel @Inject constructor(
     private val authRepository: AuthRepository
 ) : ViewModel() {
+
+    var username by mutableStateOf("")
+        private set
+
     var email by mutableStateOf("")
         private set
 
     var password by mutableStateOf("")
         private set
 
-    var loginResult by mutableStateOf<Result?>(null)
+    var registerResult by mutableStateOf<Result?>(null)
         private set
+
+    fun update_username(username: String) {
+        this.username = username
+    }
 
     fun update_email(email: String) {
         this.email = email
@@ -32,18 +40,20 @@ class LoginScreenViewModel @Inject constructor(
         this.password = password
     }
 
-    fun resetLoginResult() {
-        loginResult = null
+    fun resetRegisterResult() {
+        registerResult = null
     }
 
-    fun login() = viewModelScope.launch {
+    fun register() = viewModelScope.launch {
+        val username = username
         val email = email
         val password = password
-        if (email.isEmpty() || password.isEmpty()) return@launch
-        loginResult = try {
-            authRepository.login(email, password)
+        if (username.isEmpty() || email.isEmpty() || password.isEmpty()) return@launch
+
+        registerResult = try {
+            authRepository.register(username, email, password)
         } catch (e: Exception) {
-            Result.Failure<Unit>(e.localizedMessage ?: "Login error occurred")
+            Result.Failure<Unit>(e.localizedMessage ?: "Registration error occurred")
         }
     }
 }

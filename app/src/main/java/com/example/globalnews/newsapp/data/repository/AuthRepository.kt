@@ -1,6 +1,6 @@
 package com.example.globalnews.newsapp.data.repository
 
-import com.example.globalnews.newsapp.data.dao.UserDao
+import com.example.globalnews.newsapp.domain.dao.UserDao
 import com.example.globalnews.newsapp.data.entity.User
 import com.example.globalnews.newsapp.util.Result
 import java.util.UUID
